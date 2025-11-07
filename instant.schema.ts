@@ -13,11 +13,14 @@ const _schema = i.schema({
       imageURL: i.string().optional(),
       type: i.string().optional(),
     }),
-    colors: i.entity({
-      value: i.string(),
+    todos: i.entity({
+      completed: i.boolean(),
+      createdAt: i.string(),
+      title: i.string(),
+      updatedAt: i.string(),
+      userId: i.string(),
     }),
   },
-  rooms: {},
   links: {
     $usersLinkedPrimaryUser: {
       forward: {
@@ -33,6 +36,7 @@ const _schema = i.schema({
       },
     },
   },
+  rooms: {},
 });
 
 // This helps Typescript display nicer intellisense
