@@ -76,7 +76,7 @@ function Main(props: { todos: Todo[]; userId: string }) {
 
   return (
     <View className="flex-1">
-      <View className="pt-2 pb-2 px-6 bg-white">
+      <View className="pt-10 pb-2 px-6 bg-white">
         <Text className="text-lg font-semibold text-gray-600 text-center">Instant Lite</Text>
       </View>
       <View className="pt-4 pb-4 px-6 bg-white border-b border-gray-200">
@@ -107,7 +107,7 @@ function Main(props: { todos: Todo[]; userId: string }) {
         </View>
       </View>
 
-      <ScrollView className="flex-1 bg-gray-50 px-6">
+      <ScrollView className="flex-1 bg-white px-6">
         <View className="py-4">
           {todos.length === 0 ? (
             <View className="items-center py-12">
@@ -118,27 +118,25 @@ function Main(props: { todos: Todo[]; userId: string }) {
             todos.map((todo, index) => (
               <View
                 key={todo.id}
-                className="bg-white rounded-lg p-4 mb-2 border border-gray-200"
+                className="flex-row items-center py-0.5 border-b border-gray-100"
               >
-                <View className="flex-row items-center">
-                  <TouchableOpacity
-                    onPress={() => toggleTodo(todo)}
-                    className="mr-4 p-1"
-                  >
-                    <Text className={`text-xl ${todo.completed ? "text-green-500" : "text-gray-400"}`}>
-                      {todo.completed ? "✓" : "○"}
-                    </Text>
-                  </TouchableOpacity>
-                  <Text className={`flex-1 text-black text-base ${todo.completed ? "line-through text-gray-500" : ""}`}>
-                    {todo.title}
+                <TouchableOpacity
+                  onPress={() => toggleTodo(todo)}
+                  className="mr-4 p-2"
+                >
+                  <Text className={`text-6xl ${todo.completed ? "text-green-500" : "text-gray-400"}`}>
+                    {todo.completed ? "✓" : "○"}
                   </Text>
-                  <TouchableOpacity
-                    onPress={() => deleteTodo(todo)}
-                    className="ml-3 p-1"
-                  >
-                    <Text className="text-gray-400 text-lg">🗑</Text>
-                  </TouchableOpacity>
-                </View>
+                </TouchableOpacity>
+                <Text className={`flex-1 text-black text-lg ${todo.completed ? "line-through text-gray-500" : ""}`}>
+                  {todo.title}
+                </Text>
+                <TouchableOpacity
+                  onPress={() => deleteTodo(todo)}
+                  className="ml-3 p-1"
+                >
+                  <Text className="text-gray-400 text-lg">🗑</Text>
+                </TouchableOpacity>
               </View>
             ))
           )}
